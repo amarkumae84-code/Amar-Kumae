@@ -1,0 +1,92 @@
+{
+  "entities": {
+    "CloudMemory": {
+      "title": "CloudMemory",
+      "description": "User-approved JARVIS AI persistent memory entry synced to Firestore.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the memory owner."
+        },
+        "title": {
+          "type": "string",
+          "description": "Short label or title for the memory (1..120 chars)."
+        },
+        "content": {
+          "type": "string",
+          "description": "Memory content body (1..2000 chars); must never contain passwords or auth tokens."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["PREFERENCE", "CONTEXT", "FACT", "ROUTINE"],
+          "description": "Memory category."
+        },
+        "source": {
+          "type": "string",
+          "enum": ["USER", "ASSISTANT"],
+          "description": "Origin of the memory entry."
+        },
+        "approved": {
+          "type": "boolean",
+          "description": "Whether the user explicitly approved saving this memory."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["userId", "title", "content", "category", "source", "approved", "createdAt", "updatedAt"]
+    },
+    "CloudConversation": {
+      "title": "CloudConversation",
+      "description": "User-opted-in conversation metadata summary synced to Firestore.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the conversation owner."
+        },
+        "title": {
+          "type": "string",
+          "description": "Conversation title (1..120 chars)."
+        },
+        "summary": {
+          "type": "string",
+          "description": "Short conversation summary (0..500 chars)."
+        },
+        "messageCount": {
+          "type": "integer",
+          "description": "Number of messages in the conversation."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["userId", "title", "summary", "messageCount", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/CloudMemory" },
+      "description": "User-scoped persistent assistant memories."
+    },
+    "/users/{userId}/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/CloudConversation" },
+      "description": "User-scoped synced conversation summaries."
+    }
+  }
+}

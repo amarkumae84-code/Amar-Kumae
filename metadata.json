@@ -1,0 +1,6 @@
+{
+  "name": "JARVIS AI",
+  "description": "Native Android AI personal assistant with Balanced Local AI profile, Hindi voice interaction, animated 2D character, Room + Cloud Memory sync, Weather/News integrations, and Android system actions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
